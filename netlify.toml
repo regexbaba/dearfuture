@@ -1,0 +1,31 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+  included_files = ["server/core/**"]
+
+[[redirects]]
+  from = "/api/letters"
+  to = "/.netlify/functions/letters"
+  status = 200
+
+[[redirects]]
+  from = "/api/letters/:id/open"
+  to = "/.netlify/functions/letter-open?id=:id"
+  status = 200
+
+[[redirects]]
+  from = "/api/letters/:id"
+  to = "/.netlify/functions/letter-status?id=:id"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "no-referrer"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
